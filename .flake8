@@ -3,6 +3,8 @@ extend-ignore = E203
 exclude =
     .git,
     __pycache__,
+    .venv/
+    .idea/
     env,
     venv,
     migrations,
