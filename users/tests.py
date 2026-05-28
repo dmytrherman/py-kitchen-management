@@ -29,7 +29,8 @@ class CookViewsTest(TestCase):
     def test_signup_valid_data(self):
         data = {
             "username": "new_chef",
-            "password": "Password5566!",
+            "password1": "Password5566!",
+            "password2": "Password5566!",
             "years_of_experience": 4,
             "first_name": "John",
             "last_name": "Doe",
