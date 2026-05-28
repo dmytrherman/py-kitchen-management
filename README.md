@@ -22,8 +22,6 @@ The database architecture is designed with clear relational boundaries:
 
 ## 📸 Screenshots
 
-*(Upload your screenshots to an image hosting service or your repo's `/static/images/` folder and replace the links below)*
-
 * **Chef's Dashboard**:  
     > ![Dashboard](/screenshots/dashboard_screenshot.png)
 * **Menu/Dish List**:  
