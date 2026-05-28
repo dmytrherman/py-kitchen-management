@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="bg-white rounded shadow-sm p-4 mb-4">
+    <h1 class="display-6">{{ cook.first_name }} {{ cook.last_name }}</h1>
+    <p class="text-muted">Username: @{{ cook.username }} | Email: {{ cook.email|default:"not specified" }}</p>
+    <div class="alert alert-info d-inline-block py-2">
+      <strong>Industry Experience:</strong> {{ cook.years_of_experience }} years
+    </div>
+  </div>
+
+  <h3 class="mb-3">Assigned Culinary Processes</h3>
+  <div class="row">
+    {% for dish in cook.dishes.all %}
+      <div class="col-md-4 mb-3">
+        <div class="card border-start border-3 border-success h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title"><a href="{% url 'kitchen:dish-detail' pk=dish.id %}"
+                                      class="text-decoration-none">{{ dish.name }}</a></h5>
+            <span class="badge bg-secondary mb-2">{{ dish.dish_type.name }}</span>
+            <p class="card-text text-truncate text-muted">{{ dish.description }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-warning">This cook is not currently assigned to any dishes.</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

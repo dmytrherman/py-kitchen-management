@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2 class="mb-3">Kitchen Crew</h2>
+  <div class="row">
+    {% for cook in cook_list %}
+      <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title"><a href="{% url 'kitchen:cook-detail' pk=cook.id %}"
+                                        class="text-decoration-none">@{{ cook.username }}</a></h5>
+              <h6 class="card-subtitle mb-2 text-muted">{{ cook.first_name }} {{ cook.last_name }}</h6>
+              <p class="card-text">Experience: <span class="badge bg-info text-dark">{{ cook.years_of_experience }} years</span>
+              </p>
+            </div>
+            <div class="mt-3">
+              <a href="{% url 'kitchen:cook-detail' pk=cook.id %}" class="btn btn-sm btn-outline-primary w-100">View
+                Assigned Processes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12 text-center py-3 text-muted">No cooks registered in the system.</div>
+    {% endfor %}
+  </div>
+  {% include "includes/pagination.html" %}
+{% endblock %}
